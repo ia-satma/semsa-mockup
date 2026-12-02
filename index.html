@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&amp;family=Open+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=393cf7a8e178">
+  <link rel="stylesheet" href="styles.css?v=3cd71f6a6246">
   <link rel="preload" as="image" href="assets/video/hero-loop-poster.jpg" data-bind-href="home.heroPoster" fetchpriority="high">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"SEMSA — Servicios Especializados de Monterrey","alternateName":"SEMSA","url":"https://ia-satma.github.io/semsa-mockup/","logo":"https://ia-satma.github.io/semsa-mockup/assets/logo-semsa-02.png","description":"Distribuidor de herramienta y equipo industrial y Centro de Servicio Autorizado de 7 marcas —Ingersoll Rand, ARO, Cleco, Graco, Binks, Sames y Rivit—, con red de Centros de Servicio en Monterrey, Saltillo y Querétaro. Desde 1986.","foundingDate":"1986","areaServed":"MX","address":{"@type":"PostalAddress","streetAddress":"Moctezuma 1117, Col. Independencia","addressLocality":"Monterrey","addressRegion":"N.L.","postalCode":"64720","addressCountry":"MX"},"telephone":"+528183421551","contactPoint":{"@type":"ContactPoint","contactType":"sales","telephone":"+528117998535","areaServed":"MX","availableLanguage":"es"},"sameAs":["https://semsamty.com"]}</script>
 </head>
@@ -705,9 +705,15 @@
                   <select id="f-industria" name="industria" class="form__select">
                     <option value="">Seleccionar...</option>
                     <option value="automotriz">Automotriz / autopartes</option>
+                    <option value="alimenticia">Alimenticia</option>
+                    <option value="aeroespacial">Aeroespacial</option>
                     <option value="armadora">Armadora</option>
+                    <option value="ceramica">Cerámica</option>
+                    <option value="vidrio">Vidrio</option>
+                    <option value="madera-y-mueble">Madera y mueble</option>
                     <option value="metalmecanica">Metalmecánica</option>
                     <option value="quimica">Química / petroquímica</option>
+                    <option value="petroleo-y-gas">Petróleo y gas</option>
                     <option value="pintura">Pintura y recubrimiento</option>
                     <option value="medica">Médica / farmacéutica</option>
                     <option value="manufactura">Manufactura general</option>
@@ -776,13 +782,7 @@
                 <textarea id="f-mensaje" name="mensaje" class="form__textarea" rows="4" placeholder="Describa la aplicación, condiciones de operación, la falla o lo que necesita resolver…"></textarea>
               </div>
             </div>
-            <div class="form__row">
-              <div class="form__group">
-                <label for="f-archivos" class="form__label">Foto del equipo, placa o video de la falla <span class="form__opt">(opcional)</span></label>
-                <input type="file" id="f-archivos" name="archivos" class="form__file" multiple="" accept="image/*,video/*">
-                <span class="form__hint">Adjuntar evidencia agiliza el diagnóstico · la carga real se habilita en Fase 5.</span>
-              </div>
-            </div>
+            <p class="form__hint">Si necesita enviar fotos o videos del equipo, use WhatsApp.</p>
             <div class="form__actions">
               <button type="submit" class="btn btn--primary btn--icon btn--lg">
                 <span>Enviar solicitud técnica</span>
@@ -989,7 +989,8 @@
 
 
   <script src="public-bridge.js?v=6d4bf19f6d06"></script>
-  <script src="script.js?v=a083d480dfc9"></script>
+  <script src="script.js?v=b588066aa01f"></script>
+
 
 
 </body></html>

@@ -218,17 +218,69 @@ trackProductView();
   });
 })();
 
-// ── FORMULARIO: feedback visual (solo mockup) ─────────────────
-// Envía TODOS los forms de contacto/cotización del sitio a POST /api/public/quote (real,
-// persistido en la BD, visible en admin → Clientes). Incluye los productos de la lista de
-// cotización (localStorage, compartida con initCatalog/initProductQuote). Fail-visible: si el
-// backend no responde (ej. sitio estático sin servidor), muestra error y no borra el form.
-(function initForms() {
-  var QUOTE_KEY = 'semsa_quote_items';
-  function getQuoteItems() {
-    try { return JSON.parse(localStorage.getItem(QUOTE_KEY) || '[]'); } catch (e) { return []; }
-  }
+// La misma lista se usa en inicio, catálogo, ficha y formulario.
+const QUOTE_KEY = 'semsa_quote_items';
+const quoteItems = new Map();
 
+function quoteItemKey(item) {
+  return typeof item === 'string' ? item : item.slug || item.name;
+}
+
+function loadQuoteItems() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(QUOTE_KEY) || '[]');
+    if (!Array.isArray(stored)) return;
+    quoteItems.clear();
+    stored.forEach(function (item) {
+      if (typeof item === 'string' || (item && typeof item.name === 'string')) quoteItems.set(quoteItemKey(item), item);
+    });
+  } catch (e) {}
+}
+
+function quoteButtonItem(button) {
+  return { name: button.getAttribute('data-product') || '', slug: button.getAttribute('data-product-slug') || '', sku: button.getAttribute('data-product-sku') || '' };
+}
+
+function updateQuoteUI() {
+  document.querySelectorAll('[data-add-quote]').forEach(function (button) {
+    const item = quoteButtonItem(button);
+    const selected = quoteItems.has(quoteItemKey(item)) || quoteItems.has(item.name);
+    button.classList.toggle('is-added', selected);
+    button.setAttribute('aria-pressed', String(selected));
+    button.textContent = selected ? '✓ Agregado' : '+ Agregar a cotización';
+  });
+  const bar = document.querySelector('[data-quote-bar]');
+  if (!bar) return;
+  const count = bar.querySelector('[data-quote-count]');
+  const word = bar.querySelector('[data-quote-word]');
+  if (count) count.textContent = String(quoteItems.size);
+  if (word) word.textContent = quoteItems.size === 1 ? 'producto' : 'productos';
+  bar.hidden = quoteItems.size === 0;
+}
+
+function saveQuoteItems() {
+  try { localStorage.setItem(QUOTE_KEY, JSON.stringify(Array.from(quoteItems.values()))); } catch (e) {}
+  updateQuoteUI();
+}
+
+loadQuoteItems();
+updateQuoteUI();
+window.addEventListener('pageshow', function (event) {
+  if (event.persisted) { loadQuoteItems(); updateQuoteUI(); }
+});
+document.addEventListener('click', function (event) {
+  const button = event.target.closest('[data-add-quote]');
+  if (!button) return;
+  const item = quoteButtonItem(button);
+  if (!item.name) return;
+  const key = quoteItemKey(item);
+  const removed = quoteItems.delete(key);
+  const removedLegacy = quoteItems.delete(item.name);
+  if (!removed && !removedLegacy) quoteItems.set(key, item);
+  saveQuoteItems();
+});
+
+(function initForms() {
   document.querySelectorAll('form.form').forEach(function (form) {
     var origen = form.classList.contains('urg__form') ? 'urgencia'
       : (document.querySelector('[data-catalog]') || document.querySelector('.prod')) ? 'ficha-producto'
@@ -265,7 +317,7 @@ trackProductView();
         mensaje: field('mensaje'),
         detalle: field('detalle'),
         origen: origen,
-        items: getQuoteItems(),
+        items: Array.from(quoteItems.values()),
       };
 
       if (btn) { btn.disabled = true; btn.style.opacity = '.7'; }
@@ -280,9 +332,8 @@ trackProductView();
         .then(function () {
           if (label) label.textContent = 'Solicitud enviada — le contactaremos en breve';
           if (btn) { btn.style.background = '#4CA000'; btn.style.opacity = '1'; }
-          try { localStorage.removeItem(QUOTE_KEY); } catch (e) {}
-          var bar = document.querySelector('[data-quote-bar]');
-          if (bar) bar.hidden = true;
+          payload.items.forEach(function (item) { quoteItems.delete(quoteItemKey(item)); });
+          saveQuoteItems();
           setTimeout(function () {
             if (label) label.textContent = original;
             if (btn) { btn.style.background = ''; btn.disabled = false; }
@@ -300,6 +351,10 @@ trackProductView();
     });
   });
 })();
+
+function catalogImageUrl(source) {
+  return /^(?:\/|https?:\/\/|assets\/)/i.test(source) ? source : 'assets/img/catalogo/' + source;
+}
 
 // ── TITULARES: reveal palabra por palabra (hero + page-hero) ──
 (function initHeadlineReveal() {
@@ -467,8 +522,6 @@ trackProductView();
   let fMarca = '', fCat = '', fApp = '', fDiv = '', fQuery = '';
   const APP_INDUSTRIES = { automotriz: 'automotriz-y-autopartes', quimica: 'quimica-y-petroquimica', manufactura: 'manufactura-general' };
   const sentSearches = Object.create(null);
-  const added = new Set();   // lista de cotización (persiste entre re-renders)
-
   const norm = function (s) {
     return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   };
@@ -497,9 +550,6 @@ trackProductView();
     const slug = norm(p.marca_slug || p.brand || '').replace(/\s+/g, '-');
     return BRAND_LOGOS[slug] || '';
   }
-  function imageUrl(src) {
-    return src.charAt(0) === '/' || src.indexOf('assets/') === 0 ? src : 'assets/img/catalogo/' + src;
-  }
   function brandFallback(p) {
     return '<span class="product-card__brand-fallback" role="img" aria-label="Marca ' + esc(p.brand || 'SEMSA') + '">' + esc(p.brand || 'SEMSA') + '</span>';
   }
@@ -509,7 +559,7 @@ trackProductView();
     const source = hasPlaceholder ? fallback : (p.img || fallback);
     if (!source) return brandFallback(p);
     const isLogo = Boolean(p.imageIsBrandLogo || !p.img || hasPlaceholder);
-    return '<img class="product-card__img' + (isLogo ? ' product-card__img--brand' : '') + '" src="' + esc(imageUrl(source)) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async" width="300" height="300" data-brand-fallback="' + esc(fallback) + '" data-brand-name="' + esc(p.brand || 'SEMSA') + '" data-brand-logo="' + (isLogo ? 'true' : 'false') + '">';
+    return '<img class="product-card__img' + (isLogo ? ' product-card__img--brand' : '') + '" src="' + esc(catalogImageUrl(source)) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async" width="300" height="300" data-brand-fallback="' + esc(fallback) + '" data-brand-name="' + esc(p.brand || 'SEMSA') + '" data-brand-logo="' + (isLogo ? 'true' : 'false') + '">';
   }
   grid.addEventListener('error', function (event) {
     const image = event.target;
@@ -534,7 +584,6 @@ trackProductView();
   }, true);
 
   function cardHTML(p) {
-    const isAdded = added.has(p.name);
     const href = 'producto/' + esc(p.slug) + '.html';
     const sku = p.sku ? '<p class="pcard__sku">SKU: ' + esc(p.sku) + '</p>' : '';
     const desc = p.desc ? '<p class="product-card__spec">' + esc(p.desc) + '</p>' : '';
@@ -554,9 +603,8 @@ trackProductView();
         '<h2 class="product-card__title"><a href="' + href + '">' + esc(p.name) + '</a></h2>' +
         sku + desc +
         '<div class="product-card__actions">' +
-          '<button type="button" class="product-card__add' + (isAdded ? ' is-added' : '') +
-            '" data-add-quote data-product="' + esc(p.name) + '">' +
-            (isAdded ? '✓ Agregado' : '+ Agregar a cotización') + '</button>' +
+          '<button type="button" class="product-card__add" data-add-quote data-product="' + esc(p.name) +
+            '" data-product-slug="' + esc(p.slug) + '" data-product-sku="' + esc(p.sku) + '">+ Agregar a cotización</button>' +
           '<a class="product-card__quote" href="' + href + '">Ver ficha</a>' +
         '</div>' +
       '</div>' +
@@ -582,7 +630,7 @@ trackProductView();
     if (fApp) q.push('aplicacion=' + fApp);
     if (fDiv) q.push('division=' + fDiv);
     if (fQuery) q.push('q=' + encodeURIComponent(searchInput.value.trim()));
-    try { history.replaceState(null, '', location.pathname + (q.length ? '?' + q.join('&') : '')); } catch (e) {}
+    try { history.replaceState(null, '', location.pathname + (q.length ? '?' + q.join('&') : '') + location.hash); } catch (e) {}
   }
 
   function applyFilters() {
@@ -609,6 +657,7 @@ trackProductView();
   function render() {
     const next = filtered.slice(shown, shown + PER);
     grid.insertAdjacentHTML('beforeend', next.map(cardHTML).join(''));
+    updateQuoteUI();
     shown += next.length;
     countEl.textContent = String(filtered.length);
     if (emptyEl) emptyEl.hidden = filtered.length !== 0;
@@ -617,18 +666,24 @@ trackProductView();
   }
 
   function buildBrands() {
+    const current = document.activeElement;
+    const focusedBrand = brandsBox.contains(current) ? current.getAttribute('data-marca') : null;
     const counts = {}, slugOf = {};
     all.filter(function (p) { return !fDiv || (p.division_slug || jslug(p.division)) === fDiv; }).forEach(function (p) { counts[p.brand] = (counts[p.brand] || 0) + 1; slugOf[p.brand] = p.marca_slug; });
     const brands = Object.keys(counts).sort(function (a, b) {
       if (a === 'Otros') return 1; if (b === 'Otros') return -1;
       return counts[b] - counts[a];
     });
-    let html = '<button type="button" class="catalog__filter' + (fMarca ? '' : ' is-active') + '" data-marca="">Todas <b>' + Object.values(counts).reduce(function (total, count) { return total + count; }, 0) + '</b></button>';
+    let html = '<button type="button" class="catalog__filter' + (fMarca ? '' : ' is-active') + '" data-marca="" aria-pressed="' + !fMarca + '">Todas <b>' + Object.values(counts).reduce(function (total, count) { return total + count; }, 0) + '</b></button>';
     brands.forEach(function (b) {
       const s = slugOf[b] || jslug(b);
-      html += '<button type="button" class="catalog__filter' + (fMarca === s ? ' is-active' : '') + '" data-marca="' + esc(s) + '">' + esc(b) + ' <b>' + counts[b] + '</b></button>';
+      html += '<button type="button" class="catalog__filter' + (fMarca === s ? ' is-active' : '') + '" data-marca="' + esc(s) + '" aria-pressed="' + (fMarca === s) + '">' + esc(b) + ' <b>' + counts[b] + '</b></button>';
     });
     brandsBox.innerHTML = html;
+    if (focusedBrand !== null) {
+      const replacement = Array.from(brandsBox.children).find(function (button) { return button.getAttribute('data-marca') === focusedBrand; });
+      if (replacement) replacement.focus({ preventScroll: true });
+    }
   }
 
   function buildCats() {
@@ -649,9 +704,6 @@ trackProductView();
     if (!btn) return;
     fMarca = btn.getAttribute('data-marca') || '';
     fCat = '';
-    brandsBox.querySelectorAll('.catalog__filter').forEach(function (b) {
-      b.classList.toggle('is-active', b === btn);
-    });
     applyFilters();
   });
   catSelect.addEventListener('change', function () { fCat = catSelect.value; applyFilters(); });
@@ -668,39 +720,16 @@ trackProductView();
     fMarca = ''; fCat = ''; fApp = ''; fDiv = ''; fQuery = '';
     searchInput.value = ''; catSelect.value = '';
     if (divisionSelect) divisionSelect.value = '';
-    brandsBox.querySelectorAll('.catalog__filter').forEach(function (b, i) { b.classList.toggle('is-active', i === 0); });
     applyFilters();
+    searchInput.focus();
   });
-
-  // Lista de cotización (delegación, tolera cards dinámicas) — persiste en localStorage
-  // para que el form de "Solicitar cotización" (initForms) la incluya al enviar.
-  (function () {
-    const bar = document.querySelector('[data-quote-bar]');
-    if (!bar) return;
-    const countQ = bar.querySelector('[data-quote-count]');
-    const wordQ = bar.querySelector('[data-quote-word]');
-    grid.addEventListener('click', function (e) {
-      const btn = e.target.closest('[data-add-quote]');
-      if (!btn) return;
-      const id = btn.getAttribute('data-product') || '';
-      if (added.has(id)) {
-        added.delete(id); btn.classList.remove('is-added'); btn.textContent = '+ Agregar a cotización';
-      } else {
-        added.add(id); btn.classList.add('is-added'); btn.textContent = '✓ Agregado';
-      }
-      if (countQ) countQ.textContent = String(added.size);
-      if (wordQ) wordQ.textContent = added.size === 1 ? 'producto' : 'productos';
-      bar.hidden = added.size === 0;
-      try { localStorage.setItem('semsa_quote_items', JSON.stringify(Array.from(added))); } catch (e) {}
-    });
-  })();
 
   fetch('/api/public/catalogo')
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .catch(function () { return fetch('data/catalogo.json?v=20261022143000', { cache: 'no-store' }).then(function (r) { return r.json(); }); })
     .then(function (data) {
       all = data;
-      const vM = {}, vC = {}, vA = {}, vD = {};
+      const vM = Object.create(null), vC = Object.create(null), vA = Object.create(null), vD = Object.create(null);
       all.forEach(function (p) {
         vM[p.marca_slug] = 1; vC[p.cat_slug] = 1;
         (p.aplicaciones || []).forEach(function (a) { vA[jslug(a)] = 1; });
@@ -727,36 +756,6 @@ trackProductView();
     });
 })();
 
-/* ─── FICHA DE PRODUCTO: lista de cotización (páginas producto/<slug>.html) ─── */
-(function initProductQuote() {
-  if (document.querySelector('[data-catalog]')) return;   // el catálogo ya gestiona su propia lista
-  const bar = document.querySelector('[data-quote-bar]');
-  if (!bar) return;
-  const countQ = bar.querySelector('[data-quote-count]');
-  const wordQ = bar.querySelector('[data-quote-word]');
-  let added = new Set();
-  try { added = new Set(JSON.parse(localStorage.getItem('semsa_quote_items') || '[]')); } catch (e) {}
-  if (added.size) {
-    document.querySelectorAll('[data-add-quote]').forEach(function (btn) {
-      if (added.has(btn.getAttribute('data-product'))) { btn.classList.add('is-added'); btn.textContent = '✓ Agregado'; }
-    });
-    if (countQ) countQ.textContent = String(added.size);
-    if (wordQ) wordQ.textContent = added.size === 1 ? 'producto' : 'productos';
-    bar.hidden = false;
-  }
-  document.addEventListener('click', function (ev) {
-    const btn = ev.target.closest('[data-add-quote]');
-    if (!btn) return;
-    const id = btn.getAttribute('data-product') || '';
-    if (added.has(id)) { added.delete(id); btn.classList.remove('is-added'); btn.textContent = '+ Agregar a cotización'; }
-    else { added.add(id); btn.classList.add('is-added'); btn.textContent = '✓ Agregado'; }
-    if (countQ) countQ.textContent = String(added.size);
-    if (wordQ) wordQ.textContent = added.size === 1 ? 'producto' : 'productos';
-    bar.hidden = added.size === 0;
-    try { localStorage.setItem('semsa_quote_items', JSON.stringify(Array.from(added))); } catch (e) {}
-  });
-})();
-
 /* ─── HOME: "Lo más solicitado" — datos editoriales del CMS ─── */
 (function initFeaturedStrip() {
   const strip = document.querySelector('[data-featured-strip]');
@@ -779,7 +778,7 @@ trackProductView();
     return {
       s: p.slug || p.s || '', n: p.name || p.n || 'Producto SEMSA',
       b: p.brand || p.b || 'SEMSA', d: p.division || p.d || '',
-      i: p.img || p.i || '', hasStaticPage: p.hasStaticPage,
+      i: p.img || p.i || '', sku: p.sku || '', imageIsBrandLogo: p.imageIsBrandLogo,
       label: p.featuredLabel || (p.r ? 'Más solicitado' : (p.featured ? 'Producto destacado' : '')),
       order: Number(p.featuredOrder || p.order || 0), featured: p.featured === true
     };
@@ -795,24 +794,25 @@ trackProductView();
     strip.innerHTML = picked.map(function (p) {
       var rib = p.label ? '<span class="fpanel__ribbon">' + esc(p.label) + '</span>' : '';
       var image = p.i
-        ? '<img src="' + (p.i.charAt(0) === '/' ? esc(p.i) : 'assets/img/catalogo/' + esc(p.i)) + '" alt="' + esc(p.n) + '" loading="lazy" decoding="async">'
+        ? '<img src="' + esc(catalogImageUrl(p.i)) + '" alt="' + esc(p.imageIsBrandLogo ? p.b : p.n) + '" loading="lazy" decoding="async" width="300" height="300">'
         : '<span class="fpanel__placeholder" aria-hidden="true"></span>';
       var href = hrefFor(p);
       return '<article class="fpanel" role="listitem">' +
         '<a class="fpanel__link" href="' + href + '" aria-label="Ver ' + esc(p.n) + '"></a>' +
         '<span class="fpanel__media">' + image + rib +
-          (p.i ? '<small class="product-image-note product-image-note--overlay" data-product-image-note>Imagen de referencia.</small>' : '') + '</span>' +
+          (p.i ? '<small class="product-image-note product-image-note--overlay" data-product-image-note>' + (p.imageIsBrandLogo ? 'Logotipo de marca.' : 'Imagen de referencia.') + '</small>' : '') + '</span>' +
         '<span class="fpanel__content">' +
           '<span class="fpanel__brand">' + esc(p.b) + '</span>' +
           '<span class="fpanel__name">' + esc(p.n) + '</span>' +
           '<span class="fpanel__tag">' + esc(p.d) + '</span>' +
           '<span class="fpanel__cta">' +
-            '<button type="button" class="fpanel__add" data-add-quote data-product="' + esc(p.n) + '">Agregar a cotización</button>' +
+            '<button type="button" class="fpanel__add" data-add-quote data-product="' + esc(p.n) + '" data-product-slug="' + esc(p.s) + '" data-product-sku="' + esc(p.sku) + '">Agregar a cotización</button>' +
             '<a class="fpanel__ficha" href="' + href + '">Ver ficha →</a>' +
           '</span>' +
         '</span>' +
       '</article>';
     }).join('');
+    updateQuoteUI();
     updateArrows();
   }
   function stepW() { var c = strip.querySelector('.fpanel'); return c ? c.offsetWidth + 16 : 280; }

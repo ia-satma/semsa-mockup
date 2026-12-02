@@ -23,6 +23,9 @@
       var img = root.querySelector('.prod__img');
       if (title && p.name) title.textContent = p.name;
       if (sku && p.sku) sku.textContent = p.sku;
+      var quote = root.querySelector('.prod__add');
+      if (quote && p.name) quote.setAttribute('data-product', p.name);
+      if (quote && p.sku) quote.setAttribute('data-product-sku', p.sku);
       if (desc && p.desc) desc.textContent = p.desc;
       if (p.img) {
         var media = root.querySelector('.prod__media');
@@ -34,7 +37,7 @@
           media.appendChild(img);
         }
         if (img) {
-          img.src = /^https?:\/\//i.test(p.img) || p.img.charAt(0) === '/' ? p.img : '../assets/img/catalogo/' + p.img;
+          img.src = productAsset(p.img, 'assets/img/catalogo/');
           img.alt = p.name || img.alt;
           var placeholder = media.querySelector('.prod__noimage');
           if (placeholder) placeholder.remove();
@@ -45,13 +48,16 @@
             media.parentNode.insertBefore(figure, media);
             figure.appendChild(media);
           }
-          if (!figure.querySelector('[data-product-image-note]')) {
-            var note = document.createElement('figcaption');
+          var note = figure.querySelector('[data-product-image-note]');
+          if (!note) {
+            note = document.createElement('figcaption');
             note.className = 'product-image-note';
             note.setAttribute('data-product-image-note', '');
-            note.textContent = 'Imagen de referencia. La configuración final puede variar según el modelo cotizado.';
             figure.appendChild(note);
           }
+          note.textContent = p.imageIsBrandLogo
+            ? 'Imagen de referencia. Se muestra el logotipo de la marca mientras se incorpora una fotografía específica del producto.'
+            : 'Imagen de referencia. La configuración final puede variar según el modelo cotizado.';
         }
       }
 
@@ -78,6 +84,12 @@
     if (Array.isArray(seo.keywords) && seo.keywords.length) setMeta('keywords', seo.keywords.join(', '));
   }
 
+  function productAsset(value, legacyDir) {
+    if (/^https?:\/\//i.test(value)) return value;
+    if (value.charAt(0) === '/') return '..' + value;
+    return '../' + (/^(assets|uploads)\//.test(value) ? value : legacyDir + value);
+  }
+
   function applyDatasheet(root, pdf) {
     var cta = root.querySelector('.prod__cta');
     if (!cta) return;
@@ -85,11 +97,19 @@
     if (!link) {
       link = document.createElement('a');
       link.className = 'btn btn--ghost btn--icon prod__datasheet';
-      link.setAttribute('download', '');
       link.innerHTML = '<span>Descargar ficha técnica (PDF)</span>' +
         '<span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg></span>';
       cta.appendChild(link);
     }
-    link.setAttribute('href', '../assets/docs/' + pdf);
+    link.setAttribute('href', productAsset(pdf, 'assets/docs/'));
+    if (/^https?:\/\//i.test(pdf)) {
+      link.removeAttribute('download');
+      link.setAttribute('target', '_blank');
+      link.setAttribute('rel', 'noopener noreferrer');
+    } else {
+      link.setAttribute('download', '');
+      link.removeAttribute('target');
+      link.removeAttribute('rel');
+    }
   }
 })();

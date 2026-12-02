@@ -372,7 +372,7 @@ em { font-style: italic; }
 .section--dark .section-head__sub, .section--dark .eyebrow { color: var(--ink-soft); }
 .section--dark .cta-final__heading { color: #fff; }
 .section--dark .cta-final__desc, .section--dark .cta-final__wa, .section--dark .cta-final__assurances li { color: var(--ink-soft); }
-.section--dark .cta-final__wa strong { color: #fff; }
+.section--dark .cta-final__wa :is(strong, a) { color: var(--white); }
 .section--dark .cta-final__proof-text strong { color: var(--ink-dark); }
 .section--dark .cta-final__proof-text span { color: var(--ink-dark-soft); }
 /* Marcas/ATEX sobre fondo claro: chips, contadores y links legibles */
