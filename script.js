@@ -455,6 +455,7 @@ trackProductView();
   const grid = root.querySelector('[data-cat-grid]');
   const brandsBox = root.querySelector('[data-cat-brands]');
   const catSelect = root.querySelector('[data-cat-category]');
+  const divisionSelect = root.querySelector('[data-cat-division]');
   const searchInput = root.querySelector('[data-cat-search]');
   const countEl = root.querySelector('[data-cat-count]');
   const emptyEl = root.querySelector('[data-cat-empty]');
@@ -565,7 +566,7 @@ trackProductView();
     if (fMarca && p.marca_slug !== fMarca) return false;
     if (fCat && p.cat_slug !== fCat) return false;
     if (fApp && !(p.aplicaciones || []).some(function (a) { return jslug(a) === fApp; })) return false;
-    if (fDiv && jslug(p.division) !== fDiv) return false;
+    if (fDiv && (p.division_slug || jslug(p.division)) !== fDiv) return false;
     if (fQuery) {
       const hay = norm(p.name) + ' ' + norm(p.sku) + ' ' + norm(p.brand);
       if (hay.indexOf(fQuery) === -1) return false;
@@ -579,10 +580,13 @@ trackProductView();
     if (fCat) q.push('categoria=' + fCat);
     if (fApp) q.push('aplicacion=' + fApp);
     if (fDiv) q.push('division=' + fDiv);
+    if (fQuery) q.push('q=' + encodeURIComponent(searchInput.value.trim()));
     try { history.replaceState(null, '', location.pathname + (q.length ? '?' + q.join('&') : '')); } catch (e) {}
   }
 
   function applyFilters() {
+    buildBrands();
+    buildCats();
     filtered = all.filter(matches);
     shown = 0;
     grid.innerHTML = '';
@@ -613,12 +617,12 @@ trackProductView();
 
   function buildBrands() {
     const counts = {}, slugOf = {};
-    all.forEach(function (p) { counts[p.brand] = (counts[p.brand] || 0) + 1; slugOf[p.brand] = p.marca_slug; });
+    all.filter(function (p) { return !fDiv || (p.division_slug || jslug(p.division)) === fDiv; }).forEach(function (p) { counts[p.brand] = (counts[p.brand] || 0) + 1; slugOf[p.brand] = p.marca_slug; });
     const brands = Object.keys(counts).sort(function (a, b) {
       if (a === 'Otros') return 1; if (b === 'Otros') return -1;
       return counts[b] - counts[a];
     });
-    let html = '<button type="button" class="catalog__filter' + (fMarca ? '' : ' is-active') + '" data-marca="">Todas <b>' + all.length + '</b></button>';
+    let html = '<button type="button" class="catalog__filter' + (fMarca ? '' : ' is-active') + '" data-marca="">Todas <b>' + Object.values(counts).reduce(function (total, count) { return total + count; }, 0) + '</b></button>';
     brands.forEach(function (b) {
       const s = slugOf[b] || jslug(b);
       html += '<button type="button" class="catalog__filter' + (fMarca === s ? ' is-active' : '') + '" data-marca="' + esc(s) + '">' + esc(b) + ' <b>' + counts[b] + '</b></button>';
@@ -628,8 +632,9 @@ trackProductView();
 
   function buildCats() {
     const counts = {}, nameOf = {};
-    all.forEach(function (p) { counts[p.cat_slug] = (counts[p.cat_slug] || 0) + 1; nameOf[p.cat_slug] = p.cat; });
-    Object.keys(counts).sort(function (a, b) { return nameOf[a].localeCompare(nameOf[b], 'es'); })
+    catSelect.replaceChildren(new Option('Todas las categorías', ''));
+    all.filter(function (p) { return (!fMarca || p.marca_slug === fMarca) && (!fDiv || (p.division_slug || jslug(p.division)) === fDiv); }).forEach(function (p) { counts[p.cat_slug] = (counts[p.cat_slug] || 0) + 1; nameOf[p.cat_slug] = p.cat; });
+    Object.keys(counts).filter(function (s) { return s && nameOf[s]; }).sort(function (a, b) { return nameOf[a].localeCompare(nameOf[b], 'es'); })
       .forEach(function (s) {
         const o = document.createElement('option');
         o.value = s; o.textContent = nameOf[s] + ' (' + counts[s] + ')';
@@ -642,12 +647,16 @@ trackProductView();
     const btn = e.target.closest('.catalog__filter');
     if (!btn) return;
     fMarca = btn.getAttribute('data-marca') || '';
+    fCat = '';
     brandsBox.querySelectorAll('.catalog__filter').forEach(function (b) {
       b.classList.toggle('is-active', b === btn);
     });
     applyFilters();
   });
   catSelect.addEventListener('change', function () { fCat = catSelect.value; applyFilters(); });
+  if (divisionSelect) divisionSelect.addEventListener('change', function () {
+    fDiv = divisionSelect.value; fMarca = ''; fCat = ''; applyFilters();
+  });
   let tDeb;
   searchInput.addEventListener('input', function () {
     clearTimeout(tDeb);
@@ -657,6 +666,7 @@ trackProductView();
   if (resetBtn) resetBtn.addEventListener('click', function () {
     fMarca = ''; fCat = ''; fApp = ''; fDiv = ''; fQuery = '';
     searchInput.value = ''; catSelect.value = '';
+    if (divisionSelect) divisionSelect.value = '';
     brandsBox.querySelectorAll('.catalog__filter').forEach(function (b, i) { b.classList.toggle('is-active', i === 0); });
     applyFilters();
   });
@@ -693,15 +703,19 @@ trackProductView();
       all.forEach(function (p) {
         vM[p.marca_slug] = 1; vC[p.cat_slug] = 1;
         (p.aplicaciones || []).forEach(function (a) { vA[jslug(a)] = 1; });
-        if (p.division) vD[jslug(p.division)] = 1;
+        if (p.division) vD[p.division_slug || jslug(p.division)] = p.division;
       });
       const q = new URLSearchParams(location.search);
-      fMarca = q.get('marca') || ''; if (!vM[fMarca]) fMarca = '';
+      fMarca = q.get('marca') || '';
+      if (fMarca === 'zimmerman') fMarca = 'ingersoll-rand';
+      if (!vM[fMarca]) fMarca = '';
       fCat = q.get('categoria') || ''; if (!vC[fCat]) fCat = '';
       fApp = q.get('aplicacion') || ''; if (!vA[fApp]) fApp = '';
       fDiv = q.get('division') || ''; if (!vD[fDiv]) fDiv = '';
-      buildBrands();
-      buildCats();
+      searchInput.value = q.get('q') || ''; fQuery = norm(searchInput.value.trim());
+      if (divisionSelect) Object.keys(vD).forEach(function (slug) {
+        const option = new Option(vD[slug], slug); option.selected = slug === fDiv; divisionSelect.appendChild(option);
+      });
       applyFilters();
     })
     .catch(function (err) {
@@ -1237,5 +1251,19 @@ trackProductView();
     document.body.style.overflow = '';
     if (quienAbrio && typeof quienAbrio.focus === 'function') quienAbrio.focus();
     quienAbrio = null;
+  });
+})();
+
+(function initBrandCarousel() {
+  document.querySelectorAll('[data-brand-carousel]').forEach(function (root) {
+    const list = root.querySelector('[data-brand-list]');
+    if (!list) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    root.querySelectorAll('[data-brand-prev], [data-brand-next]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        const direction = button.hasAttribute('data-brand-prev') ? -1 : 1;
+        list.scrollBy({ left: direction * list.clientWidth * .8, behavior: reduced ? 'instant' : 'smooth' });
+      });
+    });
   });
 })();

@@ -4630,3 +4630,20 @@ a:hover > .photo-frame .photo-frame__img {
   .product-card:hover { box-shadow: 0 10px 30px rgba(0,0,0,.06); }
   .product-card:hover .product-card__img { transform: none; }
 }
+
+/* Selección por especialidad y portafolio completo, sin rotación automática. */
+.catalog2__controls { flex-wrap: wrap; }
+.catalog2__selectwrap { min-width: 0; }
+[data-brand-carousel] .brand-wall__grid {
+  display: flex; flex-wrap: nowrap; justify-content: flex-start; gap: 16px; overflow-x: auto;
+  scroll-snap-type: x proximity; padding: 12px 4px; overscroll-behavior-x: contain;
+}
+[data-brand-carousel] .brand-chip { flex: 0 0 160px; scroll-snap-align: start; }
+[data-brand-carousel] .brand-chip__link { min-height: 90px; }
+.brand-carousel__controls { display: flex; gap: 12px; justify-content: flex-end; margin-top: 12px; }
+.brand-carousel__controls button { min-width: 44px; min-height: 44px; }
+@media (max-width: 600px) {
+  .catalog2__controls { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .catalog2__selectwrap { width: 100%; }
+  [data-brand-carousel] .brand-chip { flex-basis: 140px; }
+}

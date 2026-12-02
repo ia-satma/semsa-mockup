@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&amp;family=Open+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=d04306ea59e3">
+  <link rel="stylesheet" href="styles.css?v=50fa8ce7a69c">
 </head>
 <body>
 
@@ -35,11 +35,11 @@
         </div>
         <div class="nav__item nav__item--has-sub">
           <a href="industrias.html" class="nav__link nav__link--sub" aria-haspopup="true">Industrias <svg class="nav__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="12" height="12" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a>
-          <div class="nav__sub" aria-label="Industrias SEMSA">
+          <div class="nav__sub" aria-label="Industrias SEMSA"><a href="industrias.html" class="nav__sub-link nav__sub-link--cta">Ver todas las industrias →</a>
             <a href="industria-automotriz.html" class="nav__sub-link">Automotriz y autopartes</a>
             <a href="industria-quimica.html" class="nav__sub-link">Química y petroquímica</a>
             <a href="industria-manufactura.html" class="nav__sub-link">Manufactura general</a>
-            <a href="industrias.html" class="nav__sub-link nav__sub-link--cta">Ver todas las industrias →</a>
+
           </div>
         </div>
         <div class="nav__item nav__item--has-sub">
@@ -122,7 +122,7 @@
           <a class="bcard bcard--auth" data-brand-slug="ingersoll-rand" href="catalogo.html?marca=ingersoll-rand">
             <span class="bcard__logo"><img class="brand-logo" src="assets/img/brands/ingersoll-rand.svg" alt="Ingersoll Rand" loading="lazy" decoding="async"></span>
             <span class="bcard__offer">Polipastos neumáticos y eléctricos · herramienta neumática de ensamble. Centro de Servicio Autorizado: refacciones originales, garantía de fábrica y servicio certificado.</span>
-            <span class="bcard__cta"><strong>258</strong> productos <span class="bcard__arrow">Ver productos →</span></span>
+            <span class="bcard__cta"><strong>359</strong> productos <span class="bcard__arrow">Ver productos →</span></span>
           </a>
           <a class="bcard bcard--auth" data-brand-slug="aro" href="catalogo.html?marca=aro">
             <span class="bcard__logo"><img class="brand-logo" src="assets/img/brands/aro.svg" alt="ARO" loading="lazy" decoding="async"></span>
@@ -158,184 +158,172 @@
 
         <h3 class="bcards__title" data-bind="marcas.portfolioHeading">Portafolio por división</h3>
 
-        <div class="brand-group" data-reveal="">
+        <div class="brand-group" data-reveal="" data-division-slug="ensamble">
           <div class="brand-group__head">
             <h4 class="brand-group__title">Ensamble</h4>
             <a class="brand-group__link" href="catalogo.html?division=ensamble">Ver productos de Ensamble →</a>
           </div>
           <div class="brand-dir">
-            <a class="brow" data-brand-slug="apex" data-offer-source="division" href="catalogo.html?marca=apex">
+            <a class="brow" data-brand-slug="apex" data-division-slug="ensamble" data-offer-source="division" href="catalogo.html?marca=apex&amp;division=ensamble">
               <span class="brow__logo"><img class="brand-logo" src="assets/img/brands/apex.svg" alt="Apex Tool Group" loading="lazy" decoding="async"></span>
-              <span class="brow__main"><span class="brow__offer">Herramienta de ensamble · dados, puntas y accesorios.</span></span>
+              <span class="brow__main"><span class="brow__offer">Accesorios de ensamble: dados, puntas y extensiones.</span></span>
               <span class="brow__count"><strong>3512</strong> productos</span>
               <span class="brow__arrow" aria-hidden="true">Ver productos →</span>
             </a>
-            <a class="brow" data-brand-slug="kolver" data-offer-source="brand" href="catalogo.html?marca=kolver">
+            <a class="brow" data-brand-slug="kolver" data-division-slug="ensamble" data-offer-source="division" href="catalogo.html?marca=kolver&amp;division=ensamble">
               <span class="brow__logo"><img class="brand-logo logo--ancho" src="assets/img/brands/kolver.svg" alt="Kolver" loading="lazy" decoding="async"></span>
-              <span class="brow__main"><span class="brow__offer">Kolver</span></span>
+              <span class="brow__main"><span class="brow__offer">Herramientas de precisión para ensamble de bajo torque.</span></span>
               <span class="brow__count"><strong>265</strong> productos</span>
               <span class="brow__arrow" aria-hidden="true">Ver productos →</span>
             </a>
-            <a class="brow" data-brand-slug="gearwrench" data-offer-source="brand" href="catalogo.html?marca=gearwrench">
+            <a class="brow" data-brand-slug="gearwrench" data-division-slug="ensamble" data-offer-source="division" href="catalogo.html?marca=gearwrench&amp;division=ensamble">
               <span class="brow__logo"><img class="brand-logo logo--ancho" src="assets/img/brands/gearwrench.svg" alt="GearWrench" loading="lazy" decoding="async"></span>
-              <span class="brow__main"><span class="brow__offer">GearWrench</span></span>
+              <span class="brow__main"><span class="brow__offer">Herramientas manuales: llaves, matracas y accesorios.</span></span>
               <span class="brow__count"><strong>16</strong> productos</span>
               <span class="brow__arrow" aria-hidden="true">Ver productos →</span>
             </a>
-            <a class="brow" data-brand-slug="weller" data-offer-source="brand" href="catalogo.html?marca=weller">
+            <a class="brow" data-brand-slug="weller" data-division-slug="ensamble" data-offer-source="division" href="catalogo.html?marca=weller&amp;division=ensamble">
               <span class="brow__logo"><img class="brand-logo" src="assets/img/brands/weller.svg" alt="Weller" loading="lazy" decoding="async"></span>
-              <span class="brow__main"><span class="brow__offer">Weller</span></span>
+              <span class="brow__main"><span class="brow__offer">Estaciones de soldadura y cautines para ensamble electrónico.</span></span>
               <span class="brow__count"><strong>2</strong> productos</span>
               <span class="brow__arrow" aria-hidden="true">Ver productos →</span>
             </a>
-            <a class="brow" data-brand-slug="rivit" data-offer-source="division" href="catalogo.html?marca=rivit">
+            <a class="brow" data-brand-slug="rivit" data-division-slug="ensamble" data-offer-source="division" href="catalogo.html?marca=rivit&amp;division=ensamble">
               <span class="brow__logo"><img class="brand-logo logo--compacto" src="assets/img/brands/rivit.svg" alt="Rivit" loading="lazy" decoding="async"></span>
-              <span class="brow__main"><span class="brow__offer">Remachadoras e insertadoras manuales, a batería e hidroneumáticas.</span></span>
-              <span class="brow__count"><strong>1594</strong> productos</span>
+              <span class="brow__main"><span class="brow__offer">Herramientas de fijación: remachadoras e insertadoras.</span></span>
+              <span class="brow__count"><strong>1590</strong> productos</span>
               <span class="brow__arrow" aria-hidden="true">Ver productos →</span>
             </a>
-            <a class="brow" data-brand-slug="crane" data-offer-source="brand" href="catalogo.html?marca=crane">
+            <a class="brow" data-brand-slug="crane" data-division-slug="ensamble" data-offer-source="division" href="catalogo.html?marca=crane&amp;division=ensamble">
               <span class="brow__logo"><img class="brand-logo" src="assets/img/brands/crane.svg" alt="Crane" loading="lazy" decoding="async"></span>
-              <span class="brow__main"><span class="brow__offer">Crane</span></span>
-              <span class="brow__count"><strong>340</strong> productos</span>
+              <span class="brow__main"><span class="brow__offer">Medición y auditoría de torque: torquímetros digitales y transductores.</span></span>
+              <span class="brow__count"><strong>338</strong> productos</span>
               <span class="brow__arrow" aria-hidden="true">Ver productos →</span>
             </a>
-            <a class="brow" data-brand-slug="makita" data-offer-source="division" href="catalogo.html?marca=makita">
+            <a class="brow" data-brand-slug="makita" data-division-slug="ensamble" data-offer-source="division" href="catalogo.html?marca=makita&amp;division=ensamble">
               <span class="brow__logo"><img class="brand-logo" src="assets/img/brands/makita.svg" alt="Makita" loading="lazy" decoding="async"></span>
-              <span class="brow__main"><span class="brow__offer">Herramienta eléctrica industrial.</span></span>
+              <span class="brow__main"><span class="brow__offer">Herramientas eléctricas industriales y a batería para ensamble.</span></span>
               <span class="brow__count"><strong>178</strong> productos</span>
               <span class="brow__arrow" aria-hidden="true">Ver productos →</span>
             </a>
-            <a class="brow" data-brand-slug="durofix" data-offer-source="division" href="catalogo.html?marca=durofix">
+            <a class="brow" data-brand-slug="durofix" data-division-slug="ensamble" data-offer-source="division" href="catalogo.html?marca=durofix&amp;division=ensamble">
               <span class="brow__logo"><img class="brand-logo" src="assets/img/brands/durofix.svg" alt="Durofix" loading="lazy" decoding="async"></span>
-              <span class="brow__main"><span class="brow__offer">Herramienta a batería compacta.</span></span>
+              <span class="brow__main"><span class="brow__offer">Herramientas a batería de precisión y torque controlado.</span></span>
               <span class="brow__count"><strong>93</strong> productos</span>
               <span class="brow__arrow" aria-hidden="true">Ver productos →</span>
             </a>
-            <a class="brow" data-brand-slug="cleco" data-offer-source="division" href="catalogo.html?marca=cleco">
+            <a class="brow" data-brand-slug="cleco" data-division-slug="ensamble" data-offer-source="division" href="catalogo.html?marca=cleco&amp;division=ensamble">
               <span class="brow__logo"><img class="brand-logo" src="assets/img/brands/cleco.svg" alt="Cleco" loading="lazy" decoding="async"></span>
-              <span class="brow__main"><span class="brow__offer">Herramienta de ensamble y torque controlado.</span></span>
+              <span class="brow__main"><span class="brow__offer">Herramientas de ensamble de torque controlado y husillos inteligentes.</span></span>
               <span class="brow__count"><strong>189</strong> productos</span>
               <span class="brow__arrow" aria-hidden="true">Ver productos →</span>
             </a>
-            <a class="brow" data-brand-slug="estic" data-offer-source="division" href="catalogo.html?marca=estic">
+            <a class="brow" data-brand-slug="estic" data-division-slug="ensamble" data-offer-source="division" href="catalogo.html?marca=estic&amp;division=ensamble">
               <span class="brow__logo"><img class="brand-logo" src="assets/img/brands/estic.svg" alt="ESTIC" loading="lazy" decoding="async"></span>
-              <span class="brow__main"><span class="brow__offer">Husillos inteligentes, servoprensa y robots de atornillado.</span></span>
+              <span class="brow__main"><span class="brow__offer">Herramientas y husillos para ensamble y control de apriete.</span></span>
               <span class="brow__count"><strong>629</strong> productos</span>
               <span class="brow__arrow" aria-hidden="true">Ver productos →</span>
             </a>
-            <a class="brow" data-brand-slug="ingersoll-rand" data-offer-source="division" href="catalogo.html?marca=ingersoll-rand">
+            <a class="brow" data-brand-slug="ingersoll-rand" data-division-slug="ensamble" data-offer-source="division" href="catalogo.html?marca=ingersoll-rand&amp;division=ensamble">
               <span class="brow__logo"><img class="brand-logo" src="assets/img/brands/ingersoll-rand.svg" alt="Ingersoll Rand" loading="lazy" decoding="async"></span>
-              <span class="brow__main"><span class="brow__offer">Polipastos neumáticos y eléctricos · herramienta neumática de ensamble.</span></span>
-              <span class="brow__count"><strong>258</strong> productos</span>
+              <span class="brow__main"><span class="brow__offer">Herramientas eléctricas y neumáticas de ensamble y torque controlado.</span></span>
+              <span class="brow__count"><strong>223</strong> productos</span>
               <span class="brow__arrow" aria-hidden="true">Ver productos →</span>
             </a>
-            <a class="brow" data-brand-slug="lubbering" data-offer-source="division" href="catalogo.html?marca=lubbering">
+            <a class="brow" data-brand-slug="lubbering" data-division-slug="ensamble" data-offer-source="division" href="catalogo.html?marca=lubbering&amp;division=ensamble">
               <span class="brow__logo"><img class="brand-logo logo--ancho" src="assets/img/brands/lubbering.svg" alt="Lübbering" loading="lazy" decoding="async"></span>
-              <span class="brow__main"><span class="brow__offer">Cabezales de atornillado de precisión.</span></span>
+              <span class="brow__main"><span class="brow__offer">Cabezales de ensamble para accesos especiales.</span></span>
               <span class="brow__count"><strong>28</strong> productos</span>
               <span class="brow__arrow" aria-hidden="true">Ver productos →</span>
             </a></div>
         </div>
-<div class="brand-group" data-reveal="">
+<div class="brand-group" data-reveal="" data-division-slug="equipo-de-bombeo">
           <div class="brand-group__head">
             <h4 class="brand-group__title">Equipo de Bombeo</h4>
             <a class="brand-group__link" href="catalogo.html?division=equipo-de-bombeo">Ver productos de Equipo de Bombeo →</a>
           </div>
           <div class="brand-dir">
-            <a class="brow" data-brand-slug="aro" data-offer-source="division" href="catalogo.html?marca=aro">
+            <a class="brow" data-brand-slug="aro" data-division-slug="equipo-de-bombeo" data-offer-source="division" href="catalogo.html?marca=aro&amp;division=equipo-de-bombeo">
               <span class="brow__logo"><img class="brand-logo" src="assets/img/brands/aro.svg" alt="ARO" loading="lazy" decoding="async"></span>
               <span class="brow__main"><span class="brow__offer">Bombas neumáticas de diafragma y pistón para manejo de fluidos.</span></span>
-              <span class="brow__count"><strong>335</strong> productos</span>
+              <span class="brow__count"><strong>81</strong> productos</span>
               <span class="brow__arrow" aria-hidden="true">Ver productos →</span>
             </a>
-            <a class="brow" data-brand-slug="graco" data-offer-source="division" href="catalogo.html?marca=graco">
+            <a class="brow" data-brand-slug="graco" data-division-slug="equipo-de-bombeo" data-offer-source="division" href="catalogo.html?marca=graco&amp;division=equipo-de-bombeo">
               <span class="brow__logo"><img class="brand-logo logo--compacto" src="assets/img/brands/graco.svg" alt="Graco" loading="lazy" decoding="async"></span>
-              <span class="brow__main"><span class="brow__offer">Equipos de pintura, recubrimiento y dosificación industrial.</span></span>
-              <span class="brow__count"><strong>111</strong> productos</span>
+              <span class="brow__main"><span class="brow__offer">Bombas de transferencia de fluidos para procesos industriales.</span></span>
+              <span class="brow__count"><strong>49</strong> productos</span>
               <span class="brow__arrow" aria-hidden="true">Ver productos →</span>
             </a></div>
         </div>
-<div class="brand-group" data-reveal="">
+<div class="brand-group" data-reveal="" data-division-slug="manejo-de-material">
           <div class="brand-group__head">
             <h4 class="brand-group__title">Manejo de Material</h4>
             <a class="brand-group__link" href="catalogo.html?division=manejo-de-material">Ver productos de Manejo de Material →</a>
           </div>
           <div class="brand-dir">
-            <a class="brow" data-brand-slug="ingersoll-rand" data-offer-source="division" href="catalogo.html?marca=ingersoll-rand">
+            <a class="brow" data-brand-slug="ingersoll-rand" data-division-slug="manejo-de-material" data-offer-source="division" href="catalogo.html?marca=ingersoll-rand&amp;division=manejo-de-material">
               <span class="brow__logo"><img class="brand-logo" src="assets/img/brands/ingersoll-rand.svg" alt="Ingersoll Rand" loading="lazy" decoding="async"></span>
-              <span class="brow__main"><span class="brow__offer">Polipastos neumáticos y eléctricos · herramienta neumática de ensamble.</span></span>
-              <span class="brow__count"><strong>258</strong> productos</span>
+              <span class="brow__main"><span class="brow__offer">Polipastos neumáticos y eléctricos, rieles, grúas bandera y balancines de gravedad cero.</span></span>
+              <span class="brow__count"><strong>121</strong> productos</span>
               <span class="brow__arrow" aria-hidden="true">Ver productos →</span>
             </a>
-            <a class="brow" data-brand-slug="aro" data-offer-source="division" href="catalogo.html?marca=aro">
-              <span class="brow__logo"><img class="brand-logo" src="assets/img/brands/aro.svg" alt="ARO" loading="lazy" decoding="async"></span>
-              <span class="brow__main"><span class="brow__offer">Bombas neumáticas de diafragma y pistón para manejo de fluidos.</span></span>
-              <span class="brow__count"><strong>335</strong> productos</span>
-              <span class="brow__arrow" aria-hidden="true">Ver productos →</span>
-            </a>
-            <a class="brow" data-brand-slug="hitachi" data-offer-source="division" href="catalogo.html?marca=hitachi">
+            <a class="brow" data-brand-slug="hitachi" data-division-slug="manejo-de-material" data-offer-source="division" href="catalogo.html?marca=hitachi&amp;division=manejo-de-material">
               <span class="brow__logo"><img class="brand-logo logo--ancho" src="assets/img/brands/hitachi.svg" alt="Hitachi" loading="lazy" decoding="async"></span>
               <span class="brow__main"><span class="brow__offer">Herramienta eléctrica y elevación.</span></span>
               <span class="brow__count"><strong>7</strong> productos</span>
               <span class="brow__arrow" aria-hidden="true">Ver productos →</span>
             </a>
-            <a class="brow" data-brand-slug="zimmerman" data-offer-source="brand" href="catalogo.html?marca=zimmerman">
-              <span class="brow__logo"><span class="brow__wordmark">Zimmerman</span></span>
-              <span class="brow__main"><span class="brow__offer">Balancines neumáticos y sistemas de riel para manejo de materiales.</span></span>
-              <span class="brow__count"><strong>105</strong> productos</span>
-              <span class="brow__arrow" aria-hidden="true">Ver productos →</span>
-            </a>
-            <a class="brow" data-brand-slug="aeromotive" data-offer-source="division" href="catalogo.html?marca=aeromotive">
+            <a class="brow" data-brand-slug="aeromotive" data-division-slug="manejo-de-material" data-offer-source="division" href="catalogo.html?marca=aeromotive&amp;division=manejo-de-material">
               <span class="brow__logo"><img class="brand-logo logo--compacto" src="assets/img/brands/aeromotive.svg" alt="Aeromotive" loading="lazy" decoding="async"></span>
               <span class="brow__main"><span class="brow__offer">Sistemas de combustible de alto desempeño.</span></span>
               <span class="brow__count"><strong>4</strong> productos</span>
               <span class="brow__arrow" aria-hidden="true">Ver productos →</span>
             </a>
-            <a class="brow" data-brand-slug="endo" data-offer-source="brand" href="catalogo.html?marca=endo">
+            <a class="brow" data-brand-slug="endo" data-division-slug="manejo-de-material" data-offer-source="brand" href="catalogo.html?marca=endo&amp;division=manejo-de-material">
               <span class="brow__logo"><img class="brand-logo logo--ancho" src="assets/img/brands/endo.png" alt="Endo" loading="lazy" decoding="async"></span>
               <span class="brow__main"><span class="brow__offer">Balancines de resorte y de manguera para estaciones de trabajo.</span></span>
               <span class="brow__count"><strong>49</strong> productos</span>
               <span class="brow__arrow" aria-hidden="true">Ver productos →</span>
             </a>
-            <a class="brow" data-brand-slug="cm" data-offer-source="brand" href="catalogo.html?marca=cm">
+            <a class="brow" data-brand-slug="cm" data-division-slug="manejo-de-material" data-offer-source="brand" href="catalogo.html?marca=cm&amp;division=manejo-de-material">
               <span class="brow__logo"><img class="brand-logo" src="assets/img/brands/cm.svg" alt="CM" loading="lazy" decoding="async"></span>
               <span class="brow__main"><span class="brow__offer">Polipastos eléctricos, manuales y de palanca.</span></span>
               <span class="brow__count"><strong>121</strong> productos</span>
               <span class="brow__arrow" aria-hidden="true">Ver productos →</span>
             </a>
-            <a class="brow" data-brand-slug="yale" data-offer-source="brand" href="catalogo.html?marca=yale">
+            <a class="brow" data-brand-slug="yale" data-division-slug="manejo-de-material" data-offer-source="brand" href="catalogo.html?marca=yale&amp;division=manejo-de-material">
               <span class="brow__logo"><img class="brand-logo" src="assets/img/brands/yale.svg" alt="Yale" loading="lazy" decoding="async"></span>
               <span class="brow__main"><span class="brow__offer">Polipastos manuales y de palanca para manejo de materiales.</span></span>
               <span class="brow__count"><strong>86</strong> productos</span>
               <span class="brow__arrow" aria-hidden="true">Ver productos →</span>
             </a></div>
         </div>
-<div class="brand-group" data-reveal="">
+<div class="brand-group" data-reveal="" data-division-slug="manejo-de-fluidos">
           <div class="brand-group__head">
             <h4 class="brand-group__title">Manejo de Fluidos</h4>
             <a class="brand-group__link" href="catalogo.html?division=manejo-de-fluidos">Ver productos de Manejo de Fluidos →</a>
           </div>
           <div class="brand-dir">
-            <a class="brow" data-brand-slug="graco" data-offer-source="division" href="catalogo.html?marca=graco">
+            <a class="brow" data-brand-slug="graco" data-division-slug="manejo-de-fluidos" data-offer-source="division" href="catalogo.html?marca=graco&amp;division=manejo-de-fluidos">
               <span class="brow__logo"><img class="brand-logo logo--compacto" src="assets/img/brands/graco.svg" alt="Graco" loading="lazy" decoding="async"></span>
               <span class="brow__main"><span class="brow__offer">Equipos de pintura, recubrimiento y dosificación industrial.</span></span>
-              <span class="brow__count"><strong>111</strong> productos</span>
+              <span class="brow__count"><strong>62</strong> productos</span>
               <span class="brow__arrow" aria-hidden="true">Ver productos →</span>
             </a>
-            <a class="brow" data-brand-slug="carlisle" data-offer-source="division" href="catalogo.html?marca=carlisle">
+            <a class="brow" data-brand-slug="carlisle" data-division-slug="manejo-de-fluidos" data-offer-source="division" href="catalogo.html?marca=carlisle&amp;division=manejo-de-fluidos">
               <span class="brow__logo"><img class="brand-logo" src="assets/img/brands/binks.svg" alt="Carlisle (Binks)" loading="lazy" decoding="async"></span>
               <span class="brow__main"><span class="brow__offer">Pintura y recubrimiento industrial — Binks · DeVilbiss · BGK.</span></span>
               <span class="brow__count"><strong>63</strong> productos</span>
               <span class="brow__arrow" aria-hidden="true">Ver productos →</span>
             </a>
-            <a class="brow" data-brand-slug="sames" data-offer-source="division" href="catalogo.html?marca=sames">
+            <a class="brow" data-brand-slug="sames" data-division-slug="manejo-de-fluidos" data-offer-source="division" href="catalogo.html?marca=sames&amp;division=manejo-de-fluidos">
               <span class="brow__logo"><img class="brand-logo logo--compacto" src="assets/img/brands/sames.svg" alt="Sames" loading="lazy" decoding="async"></span>
               <span class="brow__main"><span class="brow__offer">Pistolas y equipos de recubrimiento y dosificación automatizada.</span></span>
               <span class="brow__count"><strong>23</strong> productos</span>
               <span class="brow__arrow" aria-hidden="true">Ver productos →</span>
             </a>
-            <a class="brow" data-brand-slug="rtt" data-offer-source="division" href="catalogo.html?marca=rtt">
+            <a class="brow" data-brand-slug="rtt" data-division-slug="manejo-de-fluidos" data-offer-source="division" href="catalogo.html?marca=rtt&amp;division=manejo-de-fluidos">
               <span class="brow__logo"><span class="brow__wordmark">RTT Finishing Solutions</span></span>
               <span class="brow__main"><span class="brow__offer">Cabinas de pintura automotriz y soluciones de acabado.</span></span>
               <span class="brow__count"><strong>4</strong> productos</span>
@@ -359,8 +347,8 @@
   </a>
 
   <script src="public-bridge.js?v=6d4bf19f6d06"></script>
-  <script src="marcas-bridge.js?v=826bd6dc32a9"></script>
-  <script src="script.js?v=be0c59d2400d"></script>
+  <script src="marcas-bridge.js?v=676bb444a189"></script>
+  <script src="script.js?v=c2253f997f23"></script>
 
 
 </body></html>

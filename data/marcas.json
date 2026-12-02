@@ -5,7 +5,7 @@
     "autorizada": true,
     "logo": "/assets/img/brands/ingersoll-rand.svg",
     "oferta": "Polipastos neumáticos y eléctricos · herramienta neumática de ensamble. Centro de Servicio Autorizado: refacciones originales, garantía de fábrica y servicio certificado.",
-    "count": 258
+    "count": 359
   },
   {
     "slug": "aro",
@@ -124,7 +124,7 @@
     "name": "ESTIC",
     "autorizada": false,
     "logo": "/assets/img/brands/estic.svg",
-    "oferta": "Husillos inteligentes, servoprensa y robots de atornillado.",
+    "oferta": "Herramientas y husillos para ensamble y control de apriete.",
     "count": 629
   },
   {
@@ -142,14 +142,6 @@
     "logo": "/assets/img/brands/hitachi.svg",
     "oferta": "Herramienta eléctrica y elevación.",
     "count": 7
-  },
-  {
-    "slug": "zimmerman",
-    "name": "Zimmerman",
-    "autorizada": false,
-    "logo": null,
-    "oferta": "Balancines neumáticos y sistemas de riel para manejo de materiales.",
-    "count": 105
   },
   {
     "slug": "aeromotive",

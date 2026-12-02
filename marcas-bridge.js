@@ -10,6 +10,9 @@
     var map = {};
     list.forEach(function (b) { if (b && b.slug) map[b.slug] = b; });
     document.querySelectorAll('.bcard, .brow').forEach(function (card) {
+      // El total de marca no sustituye conteo, oferta ni filtro por especialidad.
+      // Estas filas ya se renderizan con el roster del CMS en servidor y Pages.
+      if (card.getAttribute('data-division-slug')) return;
       var match = /[?&]marca=([^&]+)/.exec(card.getAttribute('href') || '');
       var slug = card.getAttribute('data-brand-slug') || (match && decodeURIComponent(match[1]));
       var b = map[slug];
