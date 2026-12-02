@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&amp;family=Open+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=50fa8ce7a69c">
+  <link rel="stylesheet" href="styles.css?v=393cf7a8e178">
 </head>
 <body>
 
@@ -273,6 +273,7 @@
         <div class="coverage__stats" data-reveal="" data-reveal-delay="1">
           <span><strong data-bind="nosotros.coverage_texto1">4</strong> oficinas</span>
           <span><strong data-bind="nosotros.coverage_texto2">5</strong> almacenes</span>
+          <span><strong data-bind="nosotros.stats_cifra3">3</strong> centros de servicio</span>
           <span><strong data-bind="nosotros.coverage_texto3">11</strong> representantes</span>
           <span><strong data-bind="nosotros.coverage_texto4">2</strong> países</span>
         </div>
@@ -298,6 +299,7 @@
   </a>
 
   <!-- === MAPA LOCALIZADOR — fuente única de sucursales (pines + lista + panel) === -->
+  <script type="application/json" id="office-data">[{"id":"monterrey","ciudad":"Monterrey","tipo":"Matriz","x":55.97,"y":41.6,"dir":"Moctezuma 1117, Col. Independencia, C.P. 64720, Monterrey, N.L.","tel":"+528183421551","tel_label":"81 8342-1551","email":"monterrey@semsamty.com","maps":"https://www.google.com/maps/search/?api=1&query=Moctezuma+1117%2C+Col.+Independencia%2C+64720+Monterrey%2C+N.L.","isWarehouse":true,"isServiceCenter":true},{"id":"saltillo","ciudad":"Saltillo","tipo":"Oficina","x":53.88,"y":42.9,"dir":"Australia 5, Virreyes Residencial, C.P. 25230, Saltillo, Coah.","tel":"+528444153100","tel_label":"844 415-3100","email":"saltillo@semsamty.com","maps":"https://www.google.com/maps/search/?api=1&query=Australia%205%2C%20Virreyes%20Residencial%2C%20C.P.%2025230%2C%20Saltillo%2C%20Coah.","isWarehouse":false,"isServiceCenter":true},{"id":"cdmx","ciudad":"CDMX","tipo":"Representante","x":59.6,"y":72.85,"dir":null,"tel":null,"tel_label":null,"email":"mexico@semsamty.com","maps":null,"isWarehouse":false,"isServiceCenter":false},{"id":"queretaro","ciudad":"Querétaro","tipo":"Oficina","x":55.72,"y":67.05,"dir":"Parque Novatec, Bodega A-87, Blvd. Peña Flor 1102, C.P. 76116, Santiago de Querétaro, Qro.","tel":"+524422131055","tel_label":"442 213-1055","email":"queretaro@semsamty.com","maps":"https://www.google.com/maps/search/?api=1&query=Parque%20Novatec%2C%20Bodega%20A-87%2C%20Blvd.%20Pe%C3%B1a%20Flor%201102%2C%20C.P.%2076116%2C%20Santiago%20de%20Quer%C3%A9taro%2C%20Qro.","isWarehouse":true,"isServiceCenter":true},{"id":"tijuana","ciudad":"Tijuana","tipo":"Oficina","x":4.49,"y":7.45,"dir":"Vía Rápida Ote. 13320, Col. Chamizal, C.P. 22415, Tijuana, B.C.","tel":"+526646291001","tel_label":"664 629-1001","email":"tijuana@semsamty.com","maps":"https://www.google.com/maps/search/?api=1&query=V%C3%ADa%20R%C3%A1pida%20Ote.%2013320%2C%20Col.%20Chamizal%2C%20C.P.%2022415%2C%20Tijuana%2C%20B.C.","isWarehouse":true,"isServiceCenter":false},{"id":"guadalajara","ciudad":"Guadalajara","tipo":"Representante","x":46.62,"y":66.65,"dir":null,"tel":null,"tel_label":null,"email":"guadalajara@semsamty.com","maps":null,"isWarehouse":false,"isServiceCenter":false},{"id":"sanluis","ciudad":"San Luis Potosí","tipo":"Representante","x":53.91,"y":59.25,"dir":null,"tel":null,"tel_label":null,"email":"sanluis@semsamty.com","maps":null,"isWarehouse":false,"isServiceCenter":false},{"id":"cdjuarez","ciudad":"Ciudad Juárez","tipo":"Representante","x":36.95,"y":11.55,"dir":null,"tel":null,"tel_label":null,"email":"cdjuarez@semsamty.com","maps":null,"isWarehouse":false,"isServiceCenter":false},{"id":"toluca","ciudad":"Toluca","tipo":"Representante","x":57.97,"y":73.55,"dir":null,"tel":null,"tel_label":null,"email":"toluca@semsamty.com","maps":null,"isWarehouse":false,"isServiceCenter":false},{"id":"puebla","ciudad":"Puebla","tipo":"Representante","x":62.46,"y":74.8,"dir":null,"tel":null,"tel_label":null,"email":"puebla@semsamty.com","maps":null,"isWarehouse":false,"isServiceCenter":false},{"id":"hermosillo","ciudad":"Hermosillo","tipo":"Representante","x":23.17,"y":24.65,"dir":null,"tel":null,"tel_label":null,"email":"hermosillo@semsamty.com","maps":null,"isWarehouse":false,"isServiceCenter":false},{"id":"edomexico","ciudad":"Estado de México","tipo":"Representante","x":60.15,"y":72,"dir":null,"tel":null,"tel_label":null,"email":"edomexico@semsamty.com","maps":null,"isWarehouse":false,"isServiceCenter":false},{"id":"veracruz","ciudad":"Veracruz","tipo":"Representante","x":68.83,"y":74.15,"dir":null,"tel":null,"tel_label":null,"email":"veracruz@semsamty.com","maps":null,"isWarehouse":false,"isServiceCenter":false},{"id":"texas","ciudad":"Laredo, TX","tipo":"US","x":58.43,"y":32.4,"dir":"EXL, 14207 Atlanta Drive, Interamerica Park, Laredo, TX 78045","tel":"+19567288190","tel_label":"956 728-8190","email":"laredo@semsamty.com","maps":"https://www.google.com/maps/search/?api=1&query=EXL%2C%2014207%20Atlanta%20Drive%2C%20Interamerica%20Park%2C%20Laredo%2C%20TX%2078045","isWarehouse":true,"isServiceCenter":false},{"id":"california","ciudad":"San Diego, CA","tipo":"US","x":4.12,"y":6.4,"dir":null,"tel":null,"tel_label":null,"email":"california@semsamty.com","maps":null,"isWarehouse":true,"isServiceCenter":false}]</script>
   <script>
   (function () {
     var pinsEl = document.getElementById('locator-pins');
@@ -307,53 +309,14 @@
 
     var WHATSAPP = '5218117998535';
     var WA_TEXT = 'Hola%20SEMSA%2C%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20y%20una%20cotizaci%C3%B3n.';
-    var SUCURSALES = [
-      { id:'monterrey', ciudad:'Monterrey', tipo:'Matriz', x:55.97, y:41.6,
-        dir:'Moctezuma 1117, Col. Independencia, C.P. 64720, Monterrey, N.L.',
-        tel:'+528183421551', telLabel:'81 8342-1551',
-        email:'monterrey@semsamty.com',
-        maps:'https://www.google.com/maps/search/?api=1&query=Moctezuma+1117%2C+Col.+Independencia%2C+64720+Monterrey%2C+N.L.' },
-      { id:'saltillo',   ciudad:'Saltillo',          tipo:'Oficina',       x:53.88, y:42.9,
-        dir:'Australia 5, Virreyes Residencial, C.P. 25230, Saltillo, Coah.',
-        tel:'+528444153100', telLabel:'844 415-3100',
-        email:'saltillo@semsamty.com',
-        maps:'https://www.google.com/maps/search/?api=1&query=Australia%205%2C%20Virreyes%20Residencial%2C%20C.P.%2025230%2C%20Saltillo%2C%20Coah.' },
-      { id:'cdmx',       ciudad:'CDMX',              tipo:'Representante', x:59.6,  y:72.85, email:'mexico@semsamty.com' },
-      { id:'queretaro',  ciudad:'Querétaro',         tipo:'Oficina',       x:55.72, y:67.05,
-        dir:'Parque Novatec, Bodega A-87, Blvd. Peña Flor 1102, C.P. 76116, Santiago de Querétaro, Qro.',
-        tel:'+524422131055', telLabel:'442 213-1055',
-        email:'queretaro@semsamty.com',
-        maps:'https://www.google.com/maps/search/?api=1&query=Parque%20Novatec%2C%20Bodega%20A-87%2C%20Blvd.%20Pe%C3%B1a%20Flor%201102%2C%20C.P.%2076116%2C%20Santiago%20de%20Quer%C3%A9taro%2C%20Qro.' },
-      { id:'tijuana',    ciudad:'Tijuana',           tipo:'Oficina',       x:4.49,  y:7.45,
-        dir:'Vía Rápida Ote. 13320, Col. Chamizal, C.P. 22415, Tijuana, B.C.',
-        tel:'+526646291001', telLabel:'664 629-1001',
-        email:'tijuana@semsamty.com',
-        maps:'https://www.google.com/maps/search/?api=1&query=V%C3%ADa%20R%C3%A1pida%20Ote.%2013320%2C%20Col.%20Chamizal%2C%20C.P.%2022415%2C%20Tijuana%2C%20B.C.' },
-      { id:'guadalajara',ciudad:'Guadalajara',       tipo:'Representante', x:46.62, y:66.65, email:'guadalajara@semsamty.com' },
-      { id:'sanluis',    ciudad:'San Luis Potosí',   tipo:'Representante', x:53.91, y:59.25, email:'sanluis@semsamty.com' },
-      { id:'cdjuarez',   ciudad:'Ciudad Juárez',     tipo:'Representante', x:36.95, y:11.55, email:'cdjuarez@semsamty.com' },
-      { id:'toluca',     ciudad:'Toluca',            tipo:'Representante', x:57.97, y:73.55, email:'toluca@semsamty.com' },
-      { id:'puebla',     ciudad:'Puebla',            tipo:'Representante', x:62.46, y:74.8,  email:'puebla@semsamty.com' },
-      { id:'hermosillo', ciudad:'Hermosillo',        tipo:'Representante', x:23.17, y:24.65, email:'hermosillo@semsamty.com' },
-      { id:'edomexico',  ciudad:'Estado de México',  tipo:'Representante', x:60.15, y:72.0,  email:'edomexico@semsamty.com' },
-      { id:'veracruz',   ciudad:'Veracruz',          tipo:'Representante', x:68.83, y:74.15, email:'veracruz@semsamty.com' },
-      { id:'texas',      ciudad:'Laredo, TX',        tipo:'US',            x:58.43, y:32.4,
-        dir:'EXL, 14207 Atlanta Drive, Interamerica Park, Laredo, TX 78045',
-        tel:'+19567288190', telLabel:'956 728-8190',
-        email:'laredo@semsamty.com',
-        maps:'https://www.google.com/maps/search/?api=1&query=EXL%2C%2014207%20Atlanta%20Drive%2C%20Interamerica%20Park%2C%20Laredo%2C%20TX%2078045' },
-      { id:'california', ciudad:'San Diego, CA',    tipo:'US',            x:4.12,  y:6.4,   email:'california@semsamty.com' }
-    ];
+    var SUCURSALES = JSON.parse(document.getElementById('office-data').textContent);
 
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function tipoLabel(t){ return t === 'US' ? 'EE.UU.' : t; }
-    // Las 5 sedes con almacén (dato del cliente). Es capa de presentación: el
-    // tipo de la sucursal en la BD no cambia.
-    var ALMACENES = { monterrey:1, queretaro:1, tijuana:1, texas:1, california:1 };
-    function esAlmacen(id){ return !!ALMACENES[id]; }
+    function esAlmacen(s){ return s.isWarehouse === true; }
+    function alcance(s){ return tipoLabel(s.tipo) + (esAlmacen(s) ? ' · Almacén' : '') + (s.isServiceCenter ? ' · Centro de servicio autorizado' : ''); }
     function pinMod(t){ return t === 'Matriz' ? ' coverage-map__pin--matriz' : t === 'Oficina' ? ' coverage-map__pin--oficina' : t === 'US' ? ' coverage-map__pin--us' : ''; }
 
-    SUCURSALES.forEach(function (s) { s.isServiceCenter = ['monterrey', 'saltillo', 'queretaro'].indexOf(s.id) !== -1; });
     var DATA = SUCURSALES;
     function buildLists() {
       pinsEl.innerHTML = '';
@@ -365,9 +328,9 @@
       pin.style.left = s.x + '%';
       pin.style.top = s.y + '%';
       pin.dataset.id = s.id;
-      pin.setAttribute('aria-label', s.ciudad + ' — ' + tipoLabel(s.tipo));
+      pin.setAttribute('aria-label', s.ciudad + ' — ' + alcance(s));
       pin.setAttribute('aria-pressed', 'false');
-      pin.innerHTML = '<span class="coverage-map__dot" aria-hidden="true"></span><span class="coverage-map__tip" aria-hidden="true"><strong>' + s.ciudad + '</strong></span>';
+      pin.innerHTML = '<span class="coverage-map__dot" aria-hidden="true"></span><span class="coverage-map__tip" aria-hidden="true"><strong>' + s.ciudad + '</strong><span>' + alcance(s) + '</span></span>';
       pin.addEventListener('click', function () { select(s.id, true); });
       pinsEl.appendChild(pin);
 
@@ -375,9 +338,10 @@
       item.type = 'button';
       item.className = 'locator__item locator__item--' + (s.tipo === 'US' ? 'us' : s.tipo === 'Oficina' ? 'office' : s.tipo === 'Matriz' ? 'hq' : 'rep');
       item.dataset.id = s.id;
+      item.setAttribute('aria-label', s.ciudad + ' — ' + alcance(s));
       item.setAttribute('aria-pressed', 'false');
       var tag = (s.tipo === 'Representante') ? '' : '<span class="locator__item-tag" data-tipo="' + s.tipo + '">' + tipoLabel(s.tipo) + '</span>';
-        var alm = esAlmacen(s.id) ? '<span class="locator__item-tag locator__item-tag--almacen">Almacén</span>' : '';
+        var alm = esAlmacen(s) ? '<span class="locator__item-tag locator__item-tag--almacen">Almacén</span>' : '';
       var csa = s.isServiceCenter ? '<span class="locator__item-tag">Centro de servicio autorizado</span>' : '';
       item.innerHTML = '<span class="locator__item-dot" aria-hidden="true"></span><span class="locator__item-city">' + s.ciudad + '</span>' + tag + alm + csa;
       item.addEventListener('click', function () { select(s.id, true); });
@@ -398,7 +362,8 @@
       var maps = s.maps ? '<a class="locator__maps" href="' + s.maps + '" target="_blank" rel="noopener noreferrer">Ver en Google Maps <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>' : '';
       return '<div class="locator__card">' +
         '<span class="locator__type" data-tipo="' + s.tipo + '">' + tipoLabel(s.tipo) + '</span>' +
-          (esAlmacen(s.id) ? '<span class="locator__type locator__type--almacen">Almacén</span>' : '') +
+          (esAlmacen(s) ? '<span class="locator__type locator__type--almacen">Almacén</span>' : '') +
+          (s.isServiceCenter ? '<span class="locator__type">Centro de servicio autorizado</span>' : '') +
         '<h3 class="locator__city">' + s.ciudad + '</h3>' +
         '<ul class="locator__fields">' + rows + '</ul>' +
         '<div class="locator__actions">' +
@@ -440,7 +405,7 @@
   </script>
 
   <script src="public-bridge.js?v=6d4bf19f6d06"></script>
-  <script src="script.js?v=c2253f997f23"></script>
+  <script src="script.js?v=a083d480dfc9"></script>
 
 
 </body></html>

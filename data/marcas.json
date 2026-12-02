@@ -5,7 +5,7 @@
     "autorizada": true,
     "logo": "/assets/img/brands/ingersoll-rand.svg",
     "oferta": "Polipastos neumáticos y eléctricos · herramienta neumática de ensamble. Centro de Servicio Autorizado: refacciones originales, garantía de fábrica y servicio certificado.",
-    "count": 359
+    "count": 453
   },
   {
     "slug": "aro",
@@ -60,7 +60,7 @@
     "name": "Apex Tool Group",
     "autorizada": false,
     "logo": "/assets/img/brands/apex.svg",
-    "oferta": "Herramienta de ensamble · dados, puntas y accesorios.",
+    "oferta": "Accesorios de ensamble: dados, puntas y extensiones.",
     "count": 3512
   },
   {
@@ -93,7 +93,7 @@
     "autorizada": false,
     "logo": "/assets/img/brands/weller.svg",
     "oferta": null,
-    "count": 2
+    "count": 4
   },
   {
     "slug": "crane",
@@ -116,7 +116,7 @@
     "name": "Durofix",
     "autorizada": false,
     "logo": "/assets/img/brands/durofix.svg",
-    "oferta": "Herramienta a batería compacta.",
+    "oferta": "Herramientas a batería de precisión y torque controlado.",
     "count": 93
   },
   {
@@ -145,10 +145,10 @@
   },
   {
     "slug": "aeromotive",
-    "name": "Aeromotive",
+    "name": "Aero-Motive",
     "autorizada": false,
-    "logo": "/assets/img/brands/aeromotive.svg",
-    "oferta": "Sistemas de combustible de alto desempeño.",
+    "logo": null,
+    "oferta": "Balancines mecánicos para soporte y manejo de herramientas.",
     "count": 4
   },
   {

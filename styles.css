@@ -4631,7 +4631,7 @@ a:hover > .photo-frame .photo-frame__img {
   .product-card:hover .product-card__img { transform: none; }
 }
 
-/* Selección por especialidad y portafolio completo, sin rotación automática. */
+/* Selección por especialidad y portafolio completo con pausa accesible. */
 .catalog2__controls { flex-wrap: wrap; }
 .catalog2__selectwrap { min-width: 0; }
 [data-brand-carousel] .brand-wall__grid {
@@ -4640,10 +4640,15 @@ a:hover > .photo-frame .photo-frame__img {
 }
 [data-brand-carousel] .brand-chip { flex: 0 0 160px; scroll-snap-align: start; }
 [data-brand-carousel] .brand-chip__link { min-height: 90px; }
-.brand-carousel__controls { display: flex; gap: 12px; justify-content: flex-end; margin-top: 12px; }
+.brand-carousel__controls { display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end; margin-top: 12px; }
 .brand-carousel__controls button { min-width: 44px; min-height: 44px; }
 @media (max-width: 600px) {
   .catalog2__controls { display: grid; grid-template-columns: minmax(0, 1fr); }
   .catalog2__selectwrap { width: 100%; }
   [data-brand-carousel] .brand-chip { flex-basis: 140px; }
 }
+
+/* Los indicadores de sede comparten fila sin ocultar el nombre de la ciudad. */
+.locator__item { flex-wrap: wrap; align-content: center; white-space: normal; row-gap: 6px; }
+.locator__item-city { flex: 1 0 calc(100% - 24px); text-align: left; }
+.locator__item-tag { max-width: 100%; white-space: normal; }

@@ -465,6 +465,7 @@ trackProductView();
 
   let all = [], filtered = [], shown = 0;
   let fMarca = '', fCat = '', fApp = '', fDiv = '', fQuery = '';
+  const APP_INDUSTRIES = { automotriz: 'automotriz-y-autopartes', quimica: 'quimica-y-petroquimica', manufactura: 'manufactura-general' };
   const sentSearches = Object.create(null);
   const added = new Set();   // lista de cotización (persiste entre re-renders)
 
@@ -489,7 +490,7 @@ trackProductView();
     apex: 'assets/img/brands/apex.svg', kolver: 'assets/img/brands/kolver.svg', gearwrench: 'assets/img/brands/gearwrench.svg',
     weller: 'assets/img/brands/weller.svg', crane: 'assets/img/brands/crane.svg', makita: 'assets/img/brands/makita.svg',
     durofix: 'assets/img/brands/durofix.svg', estic: 'assets/img/brands/estic.svg', lubbering: 'assets/img/brands/lubbering.svg',
-    hitachi: 'assets/img/brands/hitachi.svg', aeromotive: 'assets/img/brands/aeromotive.svg', endo: 'assets/img/brands/endo.png',
+    hitachi: 'assets/img/brands/hitachi.svg', endo: 'assets/img/brands/endo.png',
     cm: 'assets/img/brands/cm.svg', yale: 'assets/img/brands/yale.svg', 'mp-pumps': 'assets/img/brands/mp-pumps.png',
   };
   function brandLogoFor(p) {
@@ -565,7 +566,7 @@ trackProductView();
   function matches(p) {
     if (fMarca && p.marca_slug !== fMarca) return false;
     if (fCat && p.cat_slug !== fCat) return false;
-    if (fApp && !(p.aplicaciones || []).some(function (a) { return jslug(a) === fApp; })) return false;
+    if (fApp && !(p.aplicaciones || []).some(function (a) { return jslug(a) === fApp; }) && !(p.industrias || []).some(function (slug) { return slug === fApp || slug === APP_INDUSTRIES[fApp]; })) return false;
     if (fDiv && (p.division_slug || jslug(p.division)) !== fDiv) return false;
     if (fQuery) {
       const hay = norm(p.name) + ' ' + norm(p.sku) + ' ' + norm(p.brand);
@@ -703,6 +704,7 @@ trackProductView();
       all.forEach(function (p) {
         vM[p.marca_slug] = 1; vC[p.cat_slug] = 1;
         (p.aplicaciones || []).forEach(function (a) { vA[jslug(a)] = 1; });
+        (p.industrias || []).forEach(function (slug) { vA[slug] = 1; });
         if (p.division) vD[p.division_slug || jslug(p.division)] = p.division;
       });
       const q = new URLSearchParams(location.search);
@@ -710,7 +712,7 @@ trackProductView();
       if (fMarca === 'zimmerman') fMarca = 'ingersoll-rand';
       if (!vM[fMarca]) fMarca = '';
       fCat = q.get('categoria') || ''; if (!vC[fCat]) fCat = '';
-      fApp = q.get('aplicacion') || ''; if (!vA[fApp]) fApp = '';
+      fApp = q.get('aplicacion') || ''; if (!vA[fApp] && !vA[APP_INDUSTRIES[fApp]]) fApp = '';
       fDiv = q.get('division') || ''; if (!vD[fDiv]) fDiv = '';
       searchInput.value = q.get('q') || ''; fQuery = norm(searchInput.value.trim());
       if (divisionSelect) Object.keys(vD).forEach(function (slug) {
@@ -1257,13 +1259,36 @@ trackProductView();
 (function initBrandCarousel() {
   document.querySelectorAll('[data-brand-carousel]').forEach(function (root) {
     const list = root.querySelector('[data-brand-list]');
-    if (!list) return;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pauseButton = root.querySelector('[data-brand-pause]');
+    if (!list || !pauseButton) return;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let reduced = motion.matches, paused = false, hovered = false, focused = false;
+    function updatePause() {
+      pauseButton.disabled = reduced;
+      pauseButton.setAttribute('aria-pressed', String(paused || reduced));
+      pauseButton.textContent = reduced ? 'Movimiento reducido' : paused ? 'Reanudar carrusel' : 'Pausar carrusel';
+      pauseButton.setAttribute('aria-label', reduced ? 'Movimiento automático desactivado por preferencia de movimiento reducido' : paused ? 'Reanudar desplazamiento automático de marcas' : 'Pausar desplazamiento automático de marcas');
+    }
+    function move(direction) {
+      const behavior = reduced ? 'instant' : 'smooth';
+      if (direction > 0 && list.scrollLeft + list.clientWidth >= list.scrollWidth - 2) list.scrollTo({ left: 0, behavior: behavior });
+      else list.scrollBy({ left: direction * list.clientWidth * .8, behavior: behavior });
+    }
     root.querySelectorAll('[data-brand-prev], [data-brand-next]').forEach(function (button) {
-      button.addEventListener('click', function () {
-        const direction = button.hasAttribute('data-brand-prev') ? -1 : 1;
-        list.scrollBy({ left: direction * list.clientWidth * .8, behavior: reduced ? 'instant' : 'smooth' });
-      });
+      button.addEventListener('click', function () { move(button.hasAttribute('data-brand-prev') ? -1 : 1); });
     });
+    pauseButton.addEventListener('click', function () { paused = !paused; updatePause(); });
+    root.addEventListener('mouseenter', function () { hovered = true; });
+    root.addEventListener('mouseleave', function () { hovered = false; });
+    root.addEventListener('focusin', function () { focused = true; });
+    root.addEventListener('focusout', function (event) { focused = root.contains(event.relatedTarget); });
+    motion.addEventListener('change', function () { reduced = motion.matches; updatePause(); });
+    updatePause();
+    window.setInterval(function () {
+      if (paused || reduced || hovered || focused || document.hidden || list.scrollWidth <= list.clientWidth) return;
+      const bounds = root.getBoundingClientRect();
+      if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) return;
+      move(1);
+    }, 6000);
   });
 })();
